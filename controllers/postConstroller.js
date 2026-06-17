@@ -21,7 +21,45 @@ const show = (req, res) => {
 }
 
 
+//STORE new post
+
+const store = (req, res) => {
+    res.send("store new post");
+}
+
+
+//MODIFY
+
+const update = (req, res) => {
+    res.send("update post");
+};
+
+//DELETE
+
+const destroy = (req, res) => {
+    const postId = parseInt(req.params.id);
+    console.log(postId);
+
+    const post = posts.find((post) => post.id === postId);
+
+    if (!post) {
+        return res.status(404).json({ eroor: true, message: "404 post not found" })
+
+        const index = posts.indexOf(post);
+
+        posts.splice(index, 1);
+
+        console.log(posts);
+
+        res.sendStatus(204);
+    }
+
+};
+
 module.exports = {
     index,
-    show
+    show,
+    store,
+    update,
+    destroy
 };

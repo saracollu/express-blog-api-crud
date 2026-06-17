@@ -9,4 +9,15 @@ const postController = require('../controllers/postConstroller');
 
 router.get('/', postController.index);
 
+
+//show route b id
+
+router.get('/:id', postController.show)
+
+router.post('/', postController.store);
+
+router.put('/:id', postController.update);
+
+router.delete('/:id', postController.destroy);
+
 module.exports = router;
