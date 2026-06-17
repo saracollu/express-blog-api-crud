@@ -1,8 +1,12 @@
 const express = require('express');
 const router = express.Router();
 
-const postController = require('../controllers/postController.js');
+const postController = require('../controllers/postConstroller');
 
 // index route to all posts
 
+
+
 router.get('/', postController.index);
+
+module.exports = router;

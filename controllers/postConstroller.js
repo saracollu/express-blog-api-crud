@@ -1,4 +1,4 @@
-const posts = require("../data/imgs/posts/posts.js");
+const posts = require("../data/posts.js");
 
 // GET all posts
 const index = (req, res) => {
@@ -9,11 +9,19 @@ const index = (req, res) => {
 
 const show = (req, res) => {
     const postId = parseInt(req.params.id);
-    const post = posts.find((p) => p.id === postId);
+    console.log(postId);
+
+    const post = posts.find((post) => post.id === postId);
 
     if (!post) {
-        return res.stutus(404).json({ eroor: true, message: "post not found" })
+        return res.status(404).json({ error: true, message: "post not found" })
             ;
     }
     res.json(post);
 }
+
+
+module.exports = {
+    index,
+    show
+};
