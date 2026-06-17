@@ -44,15 +44,15 @@ const destroy = (req, res) => {
 
     if (!post) {
         return res.status(404).json({ eroor: true, message: "404 post not found" })
-
-        const index = posts.indexOf(post);
-
-        posts.splice(index, 1);
-
-        console.log(posts);
-
-        res.sendStatus(204);
     }
+    const index = posts.indexOf(post);
+
+    posts.splice(index, 1);
+
+    console.log(posts);
+
+    res.sendStatus(204);
+
 
 };
 
