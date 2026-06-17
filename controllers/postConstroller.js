@@ -24,6 +24,7 @@ const show = (req, res) => {
 //STORE new post
 
 const store = (req, res) => {
+    console.log(posts)
     res.send("store new post");
 }
 
@@ -55,6 +56,8 @@ const destroy = (req, res) => {
 
 
 };
+
+
 
 module.exports = {
     index,
